@@ -2,63 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Filter;
 use Illuminate\Http\Request;
 
 class FilterController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $filters = Filter::withCount('blogs')
+            ->orderBy('filter_name')
+            ->paginate(10);
+
+        return view('filter.index', compact('filters'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('filter.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'filter_name' => ['required', 'string', 'max:100', 'unique:filter,filter_name'],
+        ]);
+
+        Filter::create($data);
+
+        return redirect()->route('filter.index')->with('success', 'Мітку створено.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Filter $filter)
     {
-        //
+        return view('filter.edit', compact('filter'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Filter $filter)
     {
-        //
+        $data = $request->validate([
+            'filter_name' => [
+                'required',
+                'string',
+                'max:100',
+                'unique:filter,filter_name,' . $filter->filter_id . ',filter_id',
+            ],
+        ]);
+
+        $filter->update($data);
+
+        return redirect()->route('filter.index')->with('success', 'Мітку оновлено.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Filter $filter)
     {
-        //
-    }
+        $filter->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('filter.index')->with('success', 'Мітку видалено.');
     }
 }

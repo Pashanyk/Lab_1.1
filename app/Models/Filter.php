@@ -24,5 +24,6 @@ class Filter extends Model
             'filter_id',
             'blog_id'
         );
+
     }
 }
