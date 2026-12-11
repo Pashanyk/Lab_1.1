@@ -7,6 +7,7 @@ use App\Http\Controllers\DishController;
 use App\Http\Middleware\TrackVisit;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\FilterController;
 
 Route::get('/say/{message?}', [SiteController::class, 'say'])->name('site.say');
 
@@ -26,3 +27,6 @@ Route::get('/stats/detail', [StatsController::class, 'detail'])->name('stats.det
 Route::get('/stats/dishes', [StatsController::class, 'dishes'])->name('stats.dishes');
 Route::get('/blog/admin', [BlogController::class, 'admin'])->name('blog.admin');
 Route::resource('blog', BlogController::class);
+Route::resource('filters', FilterController::class)->except(['show']);
+Route::get('/blog/{blog}/tags', [BlogController::class, 'tags'])->name('blog.tags');
+Route::post('/blog/{blog}/tags', [BlogController::class, 'tagsStore'])->name('blog.tags.store');
