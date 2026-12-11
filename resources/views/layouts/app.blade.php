@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Ресторан')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body {
             font-family: Times New Roman, sans-serif;
@@ -79,7 +80,21 @@
             color: #666;
             margin: 6px 0;
         }
-
+        .bootstrap-duallistbox-container {
+            display: flex;
+            gap: 20px;
+            max-width: 720px;
+            margin-bottom: 16px;
+        }
+        .bootstrap-duallistbox-container .box1,
+        .bootstrap-duallistbox-container .box2 {
+            flex: 1;
+            min-width: 0;
+        }
+        .bootstrap-duallistbox-container select {
+            width: 100%;
+            height: 190px;
+        }
     </style>
 </head>
 <body>

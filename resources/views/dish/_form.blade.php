@@ -41,4 +41,20 @@
 </div>
 
 <br>
+<div style="margin-bottom: 16px;">
+    <label for="ingredients">Інгредієнти</label><br>
+    <select id="ingredients" name="ingredients[]" multiple>
+        @foreach ($ingredients as $id => $name)
+            <option
+                value="{{ $id }}"
+                @selected(in_array($id, old('ingredients', $selectedIngredients ?? [])))
+            >
+                {{ $name }}
+            </option>
+        @endforeach
+    </select>
+    @error('ingredients')
+    <p style="color: red;">{{ $message }}</p>
+    @enderror
+</div>
 <button type="submit">Зберегти страву</button>
